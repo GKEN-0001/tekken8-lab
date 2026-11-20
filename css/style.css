@@ -1,0 +1,313 @@
+
+:root {
+  --bg: #0d0f14;
+  --panel: #191d27;
+  --accent: #ef3340;
+  --text: #f5f5f5;
+  --muted: #a0a5b2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+}
+
+header {
+  padding: 30px 24px;
+  background: linear-gradient(135deg, #271018, #11141c);
+  border-bottom: 2px solid var(--accent);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px;
+  overflow-x: auto;
+  background: var(--panel);
+}
+
+nav button {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  background: #292e3a;
+  border: 1px solid #424754;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 12px;
+  min-height: 350px;
+}
+
+main h2 {
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 16px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  nav {
+    padding: 12px;
+  }
+
+  main {
+    margin: 16px 12px;
+    padding: 18px;
+  }
+}
+
+/* ========================================
+   キャラクター選択画面
+   ======================================== */
+
+/* ① 2つの選択欄を横並びにする */
+.character-selector-area {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+/* ② ラベルと選択欄を縦に配置する */
+.character-select {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ③ ラベルの文字を見やすくする */
+.character-select label {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ④ 選択欄をダークテーマに合わせる */
+.character-select select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+
+  background: #292e3a;
+  color: #ffffff;
+
+  border: 1px solid #424754;
+  border-radius: 8px;
+
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ⑤ 選択欄をクリックしたときの強調表示 */
+.character-select select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ⑥ スマホでは縦並びに変更する */
+@media (max-width: 600px) {
+  .character-selector-area {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ========================================
+   対戦カードのデザイン
+   ======================================== */
+
+/* ① 対戦カードを選択欄の下に配置 */
+.matchup-area {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ② 対戦カード本体 */
+.matchup-card {
+  padding: 32px 20px;
+  background: #11141c;
+  border: 1px solid #424754;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* ③ MATCHUPの文字 */
+.matchup-label {
+  margin: 0 0 16px;
+  color: #a0a5b2;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+/* ④ 対戦するキャラクター名 */
+.matchup-card h3 {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ⑤ VSの文字を赤く強調 */
+.matchup-card h3 {
+  text-shadow: 0 0 16px rgba(239, 51, 64, 0.25);
+}
+
+/* ⑥ カード下部の説明文 */
+.matchup-card p:last-child {
+  margin: 0;
+  color: #a0a5b2;
+  font-size: 14px;
+}
+
+/* ⑦ スマホでは文字を少し小さくする */
+@media (max-width: 600px) {
+  .matchup-card {
+    padding: 24px 12px;
+  }
+
+  .matchup-card h3 {
+    font-size: 22px;
+  }
+}
+
+/* ========================================
+   対策メモ入力画面
+   ======================================== */
+
+/* ① メモ画面を選択欄の下に横幅いっぱいで表示 */
+.matchup-memo {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 24px;
+  padding: 24px;
+
+  background: #11141c;
+  border: 1px solid #424754;
+  border-radius: 12px;
+}
+
+/* ② メモの見出し */
+.matchup-memo h3 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+/* ③ メモ入力欄 */
+.matchup-memo-input {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+
+  background: #292e3a;
+  color: #ffffff;
+
+  border: 1px solid #424754;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+/* ④ 入力欄を選択したときの枠 */
+.matchup-memo-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ⑤ ボタンを横並びに配置 */
+.memo-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ⑥ 保存・削除ボタンの共通デザイン */
+.memo-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* ⑦ 保存ボタンは赤色 */
+.memo-save-button {
+  background: #ef3340;
+}
+
+/* ⑧ 削除ボタンはグレー */
+.memo-delete-button {
+  background: #424754;
+}
+
+/* ⑨ ボタンにマウスを重ねたとき */
+.memo-buttons button:hover {
+  filter: brightness(1.15);
+}
+
+/* ⑩ 保存・削除結果のメッセージ */
+.memo-status {
+  margin: 12px 0 0;
+  color: #8ee0a1;
+  font-size: 14px;
+}
+
+/* ⑪ スマホでは余白とボタンを調整 */
+@media (max-width: 600px) {
+  .matchup-memo {
+    padding: 16px;
+  }
+
+  .memo-buttons button {
+    flex: 1;
+    padding: 12px;
+  }
+}

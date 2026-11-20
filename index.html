@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- ========================================
+       TEKKEN 8 LAB
+       ファイル名：index.html
+       役割：アプリ全体の画面構成
+       ======================================== -->
+
+  <!-- 日本語を正しく表示するための設定 -->
+  <meta charset="UTF-8">
+
+  <!-- スマホでも画面幅に合わせて表示する設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>TEKKEN 8 LAB</title>
+
+  <!-- アプリのデザインを読み込む -->
+  <link rel="stylesheet" href="./css/style.css">
+
+
+<!-- ========================================
+     JavaScriptファイルの読み込み
+     ======================================== -->
+
+<!-- ① 対策メモの保存・読み込み・削除機能 -->
+<script src="./js/storage.js" defer></script>
+
+<!-- ② キャラクター選択と対戦カードの表示機能 -->
+<script src="./js/characters.js" defer></script>
+
+<!-- ③ アプリ全体のタブ切り替え機能 -->
+<script src="./js/app.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- アプリ上部のタイトル -->
+  <header>
+    <h1>TEKKEN 8 LAB</h1>
+    <p>鉄拳8 対策・練習管理ツール</p>
+  </header>
+
+  <!-- 各機能を切り替えるナビゲーション -->
+  <nav>
+    <button data-tab="characters">キャラ対策</button>
+    <button data-tab="players">プレイヤー対策</button>
+    <button data-tab="notes">対策メモ</button>
+    <button data-tab="training">練習リスト</button>
+    <button data-tab="reviews">対戦振り返り</button>
+  </nav>
+
+  <!-- 選択したタブの内容を表示する場所 -->
+  <main id="app">
+    <h2>キャラ対策</h2>
+    <p>画面を読み込んでいます...</p>
+  </main>
+
+</body>
+</html>
