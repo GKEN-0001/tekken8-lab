@@ -311,3 +311,2042 @@ main h2 {
     padding: 12px;
   }
 }
+
+/* ========================================
+   項目別対策メモ：全体のデザイン
+   ======================================== */
+
+/* 項目別メモ全体の枠 */
+.category-memo-area {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 項目別メモの見出し */
+.category-memo-area > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* ========================================
+   各カテゴリのカード
+   ======================================== */
+
+/* 確定反撃・横移動などの個別カード */
+.category-memo-card {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 最後のカードだけ余白をなくす */
+.category-memo-card:last-child {
+  margin-bottom: 0;
+}
+
+/* カテゴリ名 */
+.category-memo-card h4 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+/* ========================================
+   メモ入力欄
+   ======================================== */
+
+/* 入力欄の見た目 */
+.category-memo-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  background: #11151f;
+  border: 1px solid #4a5263;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* 入力欄を選択したとき */
+.category-memo-input:focus {
+  outline: none;
+  border-color: #ef3340;
+}
+
+/* 入力前の説明文 */
+.category-memo-input::placeholder {
+  color: #929aaa;
+}
+
+/* ========================================
+   保存・削除ボタン
+   ======================================== */
+
+/* ボタンを横並びにする */
+.category-memo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ボタン共通のデザイン */
+.category-memo-buttons button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 保存ボタン：鉄拳らしい赤 */
+.category-save-button {
+  background: #ef3340;
+}
+
+/* 保存ボタンにマウスを重ねたとき */
+.category-save-button:hover {
+  background: #c92532;
+}
+
+/* 削除ボタン：落ち着いたグレー */
+.category-delete-button {
+  background: #4a5263;
+}
+
+/* 削除ボタンにマウスを重ねたとき */
+.category-delete-button:hover {
+  background: #626c80;
+}
+
+/* 保存・削除結果のメッセージ */
+.category-memo-status {
+  margin: 8px 0 0;
+  color: #8ee0a0;
+  font-size: 13px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+/* 画面幅が600px以下の場合 */
+@media (max-width: 600px) {
+
+  /* 全体の余白を少し小さくする */
+  .category-memo-area {
+    padding: 12px;
+  }
+
+  /* カードの余白も小さくする */
+  .category-memo-card {
+    padding: 12px;
+  }
+
+  /* スマホで入力時に拡大されにくい文字サイズ */
+  .category-memo-input {
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   確定反撃リスト：全体のデザイン
+   ======================================== */
+
+/* 確定反撃リスト全体の枠 */
+.punishment-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 見出し */
+.punishment-section h3 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 説明文 */
+.punishment-section > p {
+  margin-bottom: 20px;
+  color: #b9c0cd;
+  font-size: 14px;
+}
+
+/* ========================================
+   登録フォーム
+   ======================================== */
+
+/* 入力欄を2列に並べる */
+.punishment-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 入力項目のラベルと入力欄を縦並びにする */
+.punishment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #ffffff;
+}
+
+/* 項目名 */
+.punishment-field span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* テキスト入力欄とメモ欄 */
+.punishment-field input,
+.punishment-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  background: #11151f;
+  border: 1px solid #4a5263;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* 入力欄をクリックしたとき */
+.punishment-field input:focus,
+.punishment-field textarea:focus {
+  outline: none;
+  border-color: #ef3340;
+}
+
+/* 入力前の説明文 */
+.punishment-field input::placeholder,
+.punishment-field textarea::placeholder {
+  color: #929aaa;
+}
+
+/* 補足メモは2列分の横幅を使う */
+.punishment-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* メモ欄の高さを調整できるようにする */
+.punishment-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* ========================================
+   登録ボタン
+   ======================================== */
+
+/* 技を登録するボタン */
+.punishment-submit-button {
+  grid-column: 1 / -1;
+  padding: 12px 20px;
+  background: #ef3340;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* マウスを重ねたとき */
+.punishment-submit-button:hover {
+  background: #c92532;
+}
+
+/* 登録結果のメッセージ */
+.punishment-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #8ee0a0;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 全体の余白を小さくする */
+  .punishment-section {
+    padding: 12px;
+  }
+
+  /* 入力フォームを1列に変更する */
+  .punishment-form {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  /* メモ欄も1列分にする */
+  .punishment-field:has(textarea) {
+    grid-column: 1;
+  }
+
+  /* スマホで入力時に画面が拡大されにくくする */
+  .punishment-field input,
+  .punishment-field textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   登録済み確定反撃リスト：全体
+   ======================================== */
+
+/* 一覧全体の表示領域 */
+.punishment-list-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b25;
+  border: 1px solid #353b49;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+/* 一覧の見出し */
+.punishment-list-section > h3 {
+  margin: 0 0 20px;
+  padding-left: 12px;
+  border-left: 4px solid #ef3340;
+  font-size: 20px;
+}
+
+/* 技カードを縦に並べる */
+.punishment-list-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========================================
+   技ごとのカード
+   ======================================== */
+
+/* 登録した技1件分のカード */
+.punishment-item-card {
+  position: relative;
+  padding: 18px;
+  background: #222735;
+  border: 1px solid #414858;
+  border-radius: 10px;
+}
+
+/* 技名 */
+.punishment-item-card h4 {
+  margin: 0 120px 16px 0;
+  color: #ffffff;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ガード時フレーム */
+.punishment-item-frames {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  background: #64242d;
+  border-radius: 6px;
+  color: #ff8790;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 相手のコマンドと確定反撃 */
+.punishment-item-card > p:not(.punishment-item-note) {
+  margin: 8px 0;
+  color: #dce1eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 補足メモ */
+.punishment-item-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #11151f;
+  border-radius: 8px;
+  color: #b9c0cd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 未登録の場合のメッセージ */
+.punishment-empty {
+  padding: 24px 12px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 一覧全体の余白を小さくする */
+  .punishment-list-section {
+    padding: 12px;
+  }
+
+  /* 技カードの余白を小さくする */
+  .punishment-item-card {
+    padding: 14px;
+  }
+
+  /* 技名とフレーム表示が重ならないようにする */
+  .punishment-item-card h4 {
+    margin-right: 90px;
+    font-size: 16px;
+  }
+
+  /* フレーム表示を少しコンパクトにする */
+  .punishment-item-frames {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   確定反撃リスト：削除ボタン
+   ======================================== */
+
+/* 登録済みの技を削除するボタン */
+.punishment-delete-button {
+
+  /* カード内の右側に配置する */
+  display: block;
+  margin: 14px 0 0 auto;
+
+  /* ボタンの大きさと余白 */
+  padding: 9px 16px;
+
+  /* 背景色・枠線・角の丸み */
+  background: #4a5263;
+  border: 1px solid #626c80;
+  border-radius: 6px;
+
+  /* 文字の見た目 */
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+
+  /* マウスを重ねると指マークにする */
+  cursor: pointer;
+}
+
+/* マウスを重ねたとき */
+.punishment-delete-button:hover {
+  background: #b52b38;
+  border-color: #ef3340;
+}
+
+/* キーボードでボタンを選択したとき */
+.punishment-delete-button:focus-visible {
+  outline: 2px solid #ff8790;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* スマホでは押しやすい大きさにする */
+  .punishment-delete-button {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}
+
+
+/* ========================================
+   確定反撃：編集ボタンのデザイン
+   ======================================== */
+
+/* 技カードの「編集する」ボタン */
+.punishment-edit-button {
+  display: inline-block;
+  margin-top: 14px;
+  margin-right: 10px;
+  padding: 9px 16px;
+
+  /* 編集機能は青色で区別する */
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 編集ボタンにマウスを重ねたとき */
+.punishment-edit-button:hover {
+  background: #1d4ed8;
+}
+
+/* ========================================
+   編集フォーム全体のデザイン
+   ======================================== */
+
+/* 編集フォームを2列で表示する */
+.punishment-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  margin-top: 20px;
+  padding: 20px;
+
+  background: #171b25;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+}
+
+/* 編集フォームの見出し */
+.punishment-edit-form > h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid #3b82f6;
+
+  color: #ffffff;
+  font-size: 18px;
+}
+
+/* 編集フォームの入力欄
+   既存の .punishment-field のCSSも共通利用する */
+.punishment-edit-form .punishment-field {
+  min-width: 0;
+}
+
+/* 補足メモは横幅いっぱいに表示する */
+.punishment-edit-form .punishment-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   保存・キャンセルボタン
+   ======================================== */
+
+/* ボタンを横並びにする */
+.punishment-edit-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ボタン共通のデザイン */
+.punishment-edit-buttons button {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 変更を保存：青色 */
+.punishment-edit-save {
+  background: #2563eb;
+}
+
+.punishment-edit-save:hover {
+  background: #1d4ed8;
+}
+
+/* キャンセル：グレー */
+.punishment-edit-cancel {
+  background: #4a5263;
+}
+
+.punishment-edit-cancel:hover {
+  background: #626c80;
+}
+
+/* 保存エラーなどのメッセージ */
+.punishment-edit-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #ff8790;
+  font-size: 13px;
+}
+
+/* キーボード操作時に選択位置を分かりやすくする */
+.punishment-edit-button:focus-visible,
+.punishment-edit-buttons button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* 編集フォームを1列にする */
+  .punishment-edit-form {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  /* メモ欄も1列分にする */
+  .punishment-edit-form .punishment-field:has(textarea) {
+    grid-column: 1;
+  }
+
+  /* スマホで押しやすいボタンサイズにする */
+  .punishment-edit-button {
+    min-height: 44px;
+  }
+
+  /* 保存・キャンセルボタンを縦並びにする */
+  .punishment-edit-buttons {
+    flex-direction: column;
+  }
+
+  /* スマホでの入力時の自動拡大を抑える */
+  .punishment-edit-form input,
+  .punishment-edit-form textarea {
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   確定反撃：GIF表示エリア
+   ======================================== */
+
+/* GIF画像を囲むエリア */
+.punishment-gif-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  margin: 14px 0;
+  padding: 12px;
+
+  /* 暗い背景でGIFを見やすくする */
+  background: #0d1119;
+  border: 1px solid #343c4b;
+  border-radius: 10px;
+
+  /* 画像が枠からはみ出さないようにする */
+  overflow: hidden;
+}
+
+/* GIF画像本体 */
+.punishment-gif-image {
+  display: block;
+
+  /* 横幅はカードのサイズに合わせる */
+  width: auto;
+  max-width: 100%;
+
+  /* GIFが大きすぎないよう高さを制限 */
+  max-height: 260px;
+
+  /* 元の縦横比を維持する */
+  object-fit: contain;
+
+  border-radius: 6px;
+}
+
+/* GIF読み込み失敗時のメッセージ */
+.punishment-gif-error {
+  margin: 0;
+  padding: 12px;
+
+  color: #ff8790;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ========================================
+   スマホ表示への対応
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  /* スマホでは余白を少し小さくする */
+  .punishment-gif-container {
+    padding: 8px;
+    margin: 10px 0;
+  }
+
+  /* スマホ画面に合わせて高さを調整 */
+  .punishment-gif-image {
+    max-height: 200px;
+  }
+}
+
+/* ========================================
+   GIFストレージ管理パネル
+   アプリ全体のダークテーマに合わせる
+======================================== */
+
+/* 管理パネル全体 */
+.gif-storage-panel {
+  margin-top: 24px;
+  padding: 20px;
+  background: #171b26;
+  border: 1px solid #343b4d;
+  border-radius: 12px;
+}
+
+/* パネルのタイトル */
+.gif-storage-panel h3 {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid #ff3045;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+/* 保存件数・容量の表示 */
+.gif-storage-info {
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #232938;
+  border: 1px solid #343b4d;
+  border-radius: 8px;
+  color: #ffffff;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+/* 容量更新ボタン */
+.gif-storage-panel button {
+  padding: 10px 18px;
+  background: #343d52;
+  border: 1px solid #46516a;
+  border-radius: 7px;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ボタンにマウスを合わせたとき */
+.gif-storage-panel button:hover {
+  background: #46516a;
+}
+
+/* 実用版：GIF選択欄・検索・バックアップ */
+.gif-upload-area { display:flex; flex-direction:column; gap:8px; min-width:0; padding:12px; border:1px solid #41495b; border-radius:8px; }
+.gif-file-input-container { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.gif-file-input-container input { max-width:100%; color:inherit; font:inherit; }
+.gif-file-input-container input::file-selector-button { padding:8px 12px; border:0; border-radius:6px; background:#365da6; color:white; cursor:pointer; }
+.gif-upload-status { overflow-wrap:anywhere; margin:0; font-size:.85rem; }
+.lab-search { box-sizing:border-box; width:100%; padding:12px; margin:12px 0; border:1px solid #41495b; border-radius:8px; background:#111520; color:#fff; font:inherit; }
+.lab-backup label { display:block; margin-top:16px; }
+.lab-backup input { display:block; max-width:100%; margin-top:8px; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* 全タブ共通の記録画面 */
+.lab-records {margin:24px 0;padding:18px;border:1px solid #394150;border-radius:12px;background:#171b26;color:#f1f3f7;display:grid;gap:12px;min-width:0}
+.lab-records input,.lab-records select,.lab-records textarea {width:100%;box-sizing:border-box;background:#10141e;color:#f1f3f7;border:1px solid #495264;border-radius:6px;padding:10px;font:inherit;min-width:0}
+.lab-records button {padding:9px 14px;border:1px solid #596274;border-radius:6px;background:#343d50;color:white;cursor:pointer;font:inherit}
+.lab-records button:disabled {opacity:.5;cursor:default}
+.lab-record-form,.lab-record-list {display:grid;gap:12px;min-width:0}
+.lab-record-form label {display:grid;gap:6px;min-width:0}
+.lab-record-form textarea {min-height:90px;resize:vertical}
+.lab-record-card {background:#222837;border:1px solid #414a5a;border-radius:9px;padding:14px;overflow-wrap:anywhere;min-width:0}
+.lab-record-card p {white-space:pre-wrap;margin:5px 0 12px}
+.lab-record-card h4 {margin:0 0 8px;font-size:1.15rem}
+.lab-muted {color:#b8c3d4;font-size:.9rem}
+.lab-actions,.lab-media {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab-media img,.lab-media video {max-width:100%;max-height:420px;object-fit:contain}
+
+/* v2.0：iPhoneの操作領域・入力・添付表示 */
+html { color-scheme: dark; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+header { padding-top: max(20px, env(safe-area-inset-top, 0px)); }
+#pwa-status { font-size: 12px; color: #b8c3d4; }
+@media (max-width: 600px) {
+  main { margin: 12px 8px; padding: 12px; min-width: 0; }
+  nav { padding: 10px; gap: 6px; }
+  nav button { min-height: 44px; padding: 10px 12px; }
+  main input, main textarea, main select { font-size: 16px !important; max-width: 100%; min-width: 0; }
+  main button { min-height: 44px; max-width: 100%; white-space: normal; }
+  main img, main video { max-width: 100%; }
+  .lab-records, .gif-storage-panel { padding: 12px; }
+  .lab-record-form, .lab-record-list, .lab-record-card, .lab-records { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .gif-storage-panel button { margin: 4px 0; }
+  .lab-backup, .gif-storage-info { overflow-wrap: anywhere; }
+}

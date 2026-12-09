@@ -1,0 +1,48 @@
+// 全タブ共通の記録管理。既存メモとは別キーで保存する。
+const LAB_RECORDS_KEY = 'tekken8-lab-records-v1';
+const LAB_FIELDS = {
+ players: [['title','プレイヤー名'],['habit','相手の癖','area'],['note','対策方法','area']],
+ notes: [['title','タイトル'],['note','対策内容','area']],
+ training: [['title','練習課題'],['priority','優先度',['普通','高','低']],['state','進捗',['未着手','練習中','完了']],['note','練習方法・メモ','area']],
+ reviews: [['title','対戦相手・タイトル'],['date','対戦日','date'],['result','結果',['未記録','勝利','敗北','引き分け']],['wins','勝利数','number'],['losses','敗北数','number'],['note','反省点','area'],['next','次回意識すること','area']],
+ characters: [['title','技・状況のタイトル'],['note','対策内容','area']]
+};
+function labRecords(){return JSON.parse(localStorage.getItem(LAB_RECORDS_KEY)||'{}');}
+function labUsedMedia(){return Object.values(labRecords()).flat().flatMap(r=>r.media||[]);}
+function labEl(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function labButton(text,fn){const b=labEl('button',text);b.type='button';b.onclick=fn;return b;}
+// 同じIndexedDBに画像・動画も保存する。既存GIF用の保存形式を維持。
+async function labSaveMedia(file){
+ if(!/^(image\/(gif|png|jpeg|webp|avif|bmp)|video\/(mp4|webm|quicktime|ogg))$/.test(file.type)||file.size>100*1024*1024||!file.size)throw Error('対応画像・動画（1ファイル100MB以下）を選択してください。');
+ const id=crypto.randomUUID(),db=await openGifDatabase();
+ try{await new Promise((resolve,reject)=>{const tx=db.transaction(GIF_STORE_NAME,'readwrite');tx.objectStore(GIF_STORE_NAME).put({id,file,fileName:file.name,createdAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('保存失敗'));});return id;}finally{db.close();}
+}
+function createLabRecordsPanel(tab,chars,fixed){
+ const root=labEl('section',undefined,'lab-records');const fields=LAB_FIELDS[tab];
+ const title=labEl('h3',tab==='characters'?'画像・動画付きキャラ対策メモ':'記録管理');
+ const search=labEl('input');search.placeholder='キーワード検索';search.type='search';
+ const list=labEl('div',undefined,'lab-record-list'), editor=labEl('div'), status=labEl('p');status.setAttribute('role','status');
+ let editing=false, urls=[];
+ const scope=r=>!fixed||(r.my===fixed.my&&r.opponent===fixed.opponent);
+ function rows(){return (labRecords()[tab]||[]).filter(scope);}
+ function revoke(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];}
+ function persist(records){const all=labRecords();all[tab]=records;localStorage.setItem(LAB_RECORDS_KEY,JSON.stringify(all));}
+ function refresh(){revoke();list.replaceChildren();const q=search.value.toLowerCase().trim();const data=rows().filter(r=>Object.values(r).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(q)).sort((a,b)=>b.updated.localeCompare(a.updated));
+ const summary=tab==='training'?`全${rows().length}件 / 完了 ${rows().filter(r=>r.state==='完了').length}件`:tab==='reviews'?`全${rows().length}件 / 勝利 ${rows().filter(r=>r.result==='勝利').length} / 敗北 ${rows().filter(r=>r.result==='敗北').length}`:`${data.length}件`;
+ list.append(labEl('p',summary));if(!data.length)list.append(labEl('p','該当する記録はありません。'));
+ for(const r of data){const card=labEl('article',undefined,'lab-record-card');card.append(labEl('h4',r.title),labEl('p',`${r.my||'指定なし'} × ${r.opponent||'指定なし'}`,'lab-muted'));
+ for(const [key,label] of fields.slice(1)){if(r[key])card.append(labEl('strong',label),labEl('p',r[key]));}
+ const media=labEl('div',undefined,'lab-media');card.append(media);for(const id of r.media||[]){const b=labButton('添付を表示',async()=>{b.disabled=true;try{const rec=await getGifFile(id);if(!rec?.file)throw Error('添付が見つかりません');if(!card.isConnected)return;const url=URL.createObjectURL(rec.file);urls.push(url);const e=labEl(rec.file.type.startsWith('video/')?'video':'img');e.src=url;if(e.tagName==='VIDEO'){e.controls=true;e.playsInline=true;}else e.alt=rec.fileName||'添付画像';b.replaceWith(e);}catch(e){b.textContent=e.message;}});media.append(b);}
+ const actions=labEl('div',undefined,'lab-actions');actions.append(labButton('編集',()=>openEditor(r)),labButton('削除',()=>{if(editing)return;if(confirm('この記録を削除しますか？')){try{persist((labRecords()[tab]||[]).filter(x=>x.id!==r.id));refresh();}catch(e){status.textContent=e.message;}}}));card.append(actions);list.append(card);}
+ }
+ function openEditor(record){if(editing)return;editing=true;editor.replaceChildren();const form=labEl('form',undefined,'lab-record-form');const inputs={};const existing=new Set(record?.media||[]);
+ function field(key,label,type){const wrap=labEl('label',label);let input;if(Array.isArray(type)){input=labEl('select');for(const value of type){const o=labEl('option',value||'指定なし');o.value=value;input.append(o);}}else{input=labEl(type==='area'?'textarea':'input');if(type!=='area')input.type=type||'text';if(type==='number'){input.min='0';input.step='1';}}input.value=record?.[key]??(key==='date'?new Date().toLocaleDateString('sv-SE'):Array.isArray(type)?type[0]:'');if(key==='title')input.required=true;inputs[key]=input;wrap.append(input);form.append(wrap);}
+ field('my','自分のキャラ',['',...chars.myCharacters]);field('opponent','相手キャラ',['',...chars.opponentCharacters]);if(fixed){inputs.my.value=fixed.my;inputs.opponent.value=fixed.opponent;inputs.my.disabled=inputs.opponent.disabled=true;}
+ fields.forEach(f=>field(...f));for(const id of existing){const b=labButton('既存添付を外す',()=>{existing.delete(id);b.remove();});form.append(b);}
+ const upload=labEl('input');upload.type='file';upload.multiple=true;upload.accept='image/gif,image/png,image/jpeg,image/webp,image/avif,image/bmp,video/mp4,video/webm,video/quicktime,video/ogg';const label=labEl('label','画像・GIF・動画（各100MBまで）');label.append(upload);form.append(label);
+ const save=labEl('button','保存');save.type='submit';const cancel=labButton('キャンセル',()=>{editing=false;editor.replaceChildren();});form.append(save,cancel);editor.append(form);
+ form.onsubmit=async e=>{e.preventDefault();if(!inputs.title.value.trim())return;save.disabled=cancel.disabled=upload.disabled=true;status.textContent='保存中…';try{const media=[...existing];for(const file of upload.files)media.push(await labSaveMedia(file));const values=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));const r={...values,id:record?.id||crypto.randomUUID(),media,updated:new Date().toISOString()};persist([...(labRecords()[tab]||[]).filter(x=>x.id!==r.id),r]);editing=false;editor.replaceChildren();status.textContent='保存しました。';refresh();}catch(e){status.textContent='保存失敗：'+e.message;}finally{save.disabled=cancel.disabled=upload.disabled=false;}};
+ }
+ root.append(title,labButton('＋ 新規登録',()=>openEditor()),search,editor,status,list);search.oninput=refresh;refresh();return root;
+}
+async function renderLabTab(tab,container){try{const chars=await loadCharacters();if(container.isConnected)container.append(createLabRecordsPanel(tab,chars));}catch(e){container.textContent='読み込み失敗：'+e.message;}}

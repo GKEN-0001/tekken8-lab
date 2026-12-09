@@ -147,8 +147,74 @@ async function renderCharacterSelectors(container) {
         opponentCharacter
       );
 
-      // 対戦カードとメモ入力画面を順番に表示する
+
+      // 対戦カードと既存の自由メモを表示する
+      // 自由メモの機能はそのまま残す
       matchupArea.append(card, memo);
+
+      // 項目別メモの入力画面を作成する
+      // 確定反撃・横移動・立ち回りの3項目を表示
+      const categoryArea = createCategoryMemoArea(
+        myCharacter,
+        opponentCharacter
+      );
+
+      // 作成した項目別メモを対戦カードの下に追加
+      matchupArea.appendChild(categoryArea);
+
+      // ========================================
+      // 確定反撃の登録フォームを表示する
+      // ========================================
+
+      // 選択中の自分のキャラと相手キャラに対応した
+      // 確定反撃の登録フォームを作成する
+      const punishmentForm = createPunishmentForm(
+        myCharacter,
+        opponentCharacter
+      );
+
+      // 作成したフォームをキャラ対策画面に追加する
+      matchupArea.appendChild(punishmentForm);
+
+      // ========================================
+      // 登録済みの確定反撃リストを表示する
+      // ========================================
+
+      // 選択中のキャラクターの組み合わせに対応する
+      // 登録済みの確定反撃データをカード形式で表示する
+      const punishmentList = createPunishmentList(
+        myCharacter,
+        opponentCharacter
+      );
+
+      // 登録フォームの下に確定反撃リストを追加する
+      matchupArea.appendChild(punishmentList);
+      matchupArea.appendChild(createLabRecordsPanel("characters", {myCharacters:[myCharacter],opponentCharacters:[opponentCharacter]}, {my:myCharacter,opponent:opponentCharacter}));
+
+      // ----------------------------------------
+      // 新しい技を登録したら一覧を更新する
+      // ----------------------------------------
+
+      // 登録フォームから送信されるイベントを受け取り、
+      // 確定反撃リストに更新を通知する
+      punishmentForm.addEventListener(
+        "punishment-updated",
+        () => {
+          punishmentList.dispatchEvent(
+            new CustomEvent("punishment-updated")
+          );
+        }
+      );
+
+    　// ========================================
+      // GIFストレージ管理パネルを表示する
+      // ========================================
+
+      // GIFの保存件数・容量を表示するパネルを作成
+      const gifStoragePanel = createGifStoragePanel();
+
+      // 対策画面の一番下にパネルを追加する
+    　matchupArea.appendChild(gifStoragePanel);
 
     }
 
@@ -342,4 +408,172 @@ function createMatchupMemo(myCharacter, opponentCharacter) {
 
   // 完成したメモ入力画面を返す
   return memoArea;
+}
+
+/**
+ * ========================================
+ * ⑥ 項目別対策メモの入力画面を作成
+ * ========================================
+ *
+ * 確定反撃・横移動・立ち回りなどの
+ * メモ入力欄を自動的に作成する
+ *
+ * ※ 既存の自由メモは変更しない
+ */
+
+function createCategoryMemoArea(myCharacter, opponentCharacter) {
+
+  // ----------------------------------------
+  // ① 項目別メモ全体の表示領域を作成
+  // ----------------------------------------
+
+  const area = document.createElement("section");
+  area.className = "category-memo-area";
+
+  // 見出しを作成する
+  const heading = document.createElement("h3");
+  heading.textContent = "項目別対策メモ";
+
+  area.appendChild(heading);
+
+  // ----------------------------------------
+  // ② 項目の数だけ入力欄を作成する
+  // ----------------------------------------
+
+  // MATCHUP_CATEGORIES は
+  // category-storage.js で定義した項目一覧
+  MATCHUP_CATEGORIES.forEach((category) => {
+
+    // 1項目分のカードを作成
+    const card = document.createElement("div");
+    card.className = "category-memo-card";
+
+    // 項目名を表示する
+    const title = document.createElement("h4");
+    title.textContent = category.name;
+
+    // ----------------------------------------
+    // ③ メモ入力欄を作成する
+    // ----------------------------------------
+
+    const textarea = document.createElement("textarea");
+    textarea.className = "category-memo-input";
+    textarea.rows = 5;
+    textarea.placeholder = `${category.name}の対策を入力...`;
+
+    // 保存済みのメモを読み込んで表示する
+    textarea.value = getCategoryNote(
+      myCharacter,
+      opponentCharacter,
+      category.id
+    );
+
+    // ----------------------------------------
+    // ④ 保存・削除ボタンを作成する
+    // ----------------------------------------
+
+    const buttons = document.createElement("div");
+    buttons.className = "category-memo-buttons";
+
+    // 保存ボタン
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "category-save-button";
+    saveButton.textContent = "保存する";
+
+    // 削除ボタン
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "category-delete-button";
+    deleteButton.textContent = "削除する";
+
+    // ----------------------------------------
+    // ⑤ 操作結果を表示する場所を作成
+    // ----------------------------------------
+
+    const status = document.createElement("p");
+    status.className = "category-memo-status";
+    status.setAttribute("role", "status");
+
+    // ----------------------------------------
+    // ⑥ 保存ボタンを押したときの処理
+    // ----------------------------------------
+
+    saveButton.addEventListener("click", () => {
+
+      try {
+        // 現在の入力内容を、このキャラと項目に保存
+        saveCategoryNote(
+          myCharacter,
+          opponentCharacter,
+          category.id,
+          textarea.value
+        );
+
+        // 保存成功のメッセージを表示
+        status.textContent = "保存しました！";
+
+      } catch (error) {
+        // 保存に失敗した場合
+        console.error(error);
+        status.textContent = "保存に失敗しました。";
+      }
+    });
+
+    // ----------------------------------------
+    // ⑦ 削除ボタンを押したときの処理
+    // ----------------------------------------
+
+    deleteButton.addEventListener("click", () => {
+
+      // 削除前に確認メッセージを表示する
+      const confirmed = confirm(
+        `${category.name}のメモを削除しますか？`
+      );
+
+      // キャンセルした場合は何もしない
+      if (!confirmed) return;
+
+      try {
+        // この項目のメモだけ削除する
+        deleteCategoryNote(
+          myCharacter,
+          opponentCharacter,
+          category.id
+        );
+
+        // 画面上の入力欄も空にする
+        textarea.value = "";
+
+        // 削除完了のメッセージを表示
+        status.textContent = "削除しました。";
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = "削除に失敗しました。";
+      }
+    });
+
+    // ----------------------------------------
+    // ⑧ 作成した部品をカードにまとめる
+    // ----------------------------------------
+
+    buttons.append(saveButton, deleteButton);
+
+    card.append(
+      title,
+      textarea,
+      buttons,
+      status
+    );
+
+    // 完成したカードを全体の表示領域に追加
+    area.appendChild(card);
+  });
+
+  // ----------------------------------------
+  // ⑨ 完成した項目別メモ画面を返す
+  // ----------------------------------------
+
+  return area;
 }

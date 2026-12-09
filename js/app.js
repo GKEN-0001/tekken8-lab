@@ -86,7 +86,12 @@ function showTab(tabId) {
     // characters.jsで定義した関数を呼び出す
     // JSONからキャラクター一覧を読み込んで表示
     renderCharacterSelectors(selectorArea);
+  } else {
+    const area = document.createElement("div");
+    app.append(area);
+    renderLabTab(tabId, area);
   }
+  app.appendChild(createBackupPanel());
 
   // --------------------------------------
   // 選択中のタブを赤く表示する
