@@ -2350,3 +2350,18 @@ header { padding-top: max(20px, env(safe-area-inset-top, 0px)); }
   .gif-storage-panel button { margin: 4px 0; }
   .lab-backup, .gif-storage-info { overflow-wrap: anywhere; }
 }
+
+[hidden]{display:none!important}.char-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.char-tile{display:flex;min-width:0;gap:2px}.char-tile button:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.char-tile button:last-child:not(:first-child){padding:4px}.char-tile .chosen{outline:2px solid #ef4444}.character-select>button{width:100%}.character-select label{display:block}.character-select input[type=checkbox]{width:auto}
+/* v2.1: compact selectors and large touch targets */
+.character-select{position:relative;min-width:0;margin:10px 0;display:grid;gap:6px}
+.character-select>button{min-height:48px;text-align:left;padding:12px 16px;border:1px solid #596274;border-radius:10px;background:#252b39;color:#fff;font-weight:700}
+.char-panel{padding:12px;border:1px solid #495264;border-radius:12px;background:#171b26;max-height:65vh;overflow:auto}
+.char-panel input[type=search]{width:100%;box-sizing:border-box;margin:8px 0;min-height:44px}
+.char-grid{gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.char-tile{position:relative;display:block;min-width:0}
+.char-tile .char-pick{width:100%;min-height:64px;padding:12px 26px 12px 8px;border-radius:8px;background:#303747;color:white;font-weight:700}
+.char-tile button:last-child:not(:first-child){position:absolute;right:3px;top:3px;min-height:28px;min-width:28px;padding:2px;background:#171b26;border-radius:6px}
+.char-tile .chosen{outline:2px solid #ff3045;background:#5a2532}
+.char-management{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.char-management label{padding:8px;background:#252b39;border-radius:6px}
+@media(max-width:600px){.char-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.char-tile .char-pick{min-height:76px;padding:22px 4px 8px;font-size:13px}.char-panel{padding:8px}}

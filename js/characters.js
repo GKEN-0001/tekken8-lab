@@ -28,40 +28,26 @@ async function loadCharacters() {
 // ② キャラクター選択欄を作成する
 // ----------------------------------------
 
-function createCharacterSelect(labelText, characters, id) {
-  // 選択欄全体を囲む要素
-  const container = document.createElement("div");
-  container.className = "character-select";
-
-  // 選択欄のラベルを作成
-  const label = document.createElement("label");
-  label.textContent = labelText;
-  label.htmlFor = id;
-
-  // プルダウン（選択欄）を作成
-  const select = document.createElement("select");
-  select.id = id;
-
-  // 最初に表示する案内文
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "キャラクターを選択";
-  select.appendChild(placeholder);
-
-  // キャラクターを1人ずつ選択肢に追加
-  characters.forEach((character) => {
-    const option = document.createElement("option");
-
-    option.value = character;
-    option.textContent = character;
-
-    select.appendChild(option);
-  });
-
-  // ラベルと選択欄をまとめる
-  container.append(label, select);
-
-  return container;
+// 共通のキャラ選択UI。既存のキャラ名と保存キーは変更しない。
+const charPrefsKey='t8lab-character-prefs-v21';
+function charPrefs(){try{return JSON.parse(localStorage.getItem(charPrefsKey)||'{}')}catch{return {}}}
+function charSet(k,v){localStorage.setItem(charPrefsKey,JSON.stringify({...charPrefs(),[k]:v}));}
+function createCharacterSelect(labelText, characters, id, initial, remember=true) {
+ const own=id.includes('my'); const container=document.createElement('div');container.className='character-select';
+ const label=document.createElement('label');label.textContent=labelText;
+ const select=document.createElement('select');select.id=id;select.hidden=true;
+ const button=document.createElement('button');button.type='button';
+ const panel=document.createElement('div');panel.hidden=true;panel.className='char-panel';
+ const search=document.createElement('input');search.type='search';search.placeholder='キャラ名検索';
+ const grid=document.createElement('div');grid.className='char-grid';
+ const all=[...new Set(['',...(own?['共通']:[]),...characters])];
+ let choices=all;
+ function options(){select.replaceChildren();for(const name of all){const o=document.createElement('option');o.value=name;o.textContent=name||'指定なし';select.append(o);}}
+ options();select.value=initial??(remember?charPrefs()[own?'my':'opponent']||'':'');
+ function sync(){button.textContent=(select.value||'指定なし')+'　変更';button.setAttribute('aria-expanded',String(!panel.hidden));}
+ function draw(){grid.replaceChildren();const fav=charPrefs().favorites||[];const recent=charPrefs().recent||[];const rank=n=>recent.includes(n)?recent.indexOf(n):999;const ordered=[...choices].sort((a,b)=>Number(fav.includes(b))-Number(fav.includes(a))||rank(a)-rank(b));for(const name of ordered.filter(n=>n.includes(search.value.trim()))){const tile=document.createElement('div');tile.className='char-tile';const pick=document.createElement('button');pick.type='button';pick.textContent=name||'指定なし';pick.className='char-pick';pick.classList.toggle('chosen',name===select.value);pick.onclick=()=>{select.value=name;if(remember){charSet(own?'my':'opponent',name);if(name)charSet('recent',[name,...recent.filter(x=>x!==name)].slice(0,8));}sync();panel.hidden=true;sync();select.dispatchEvent(new Event('change'));};tile.append(pick);if(name&&name!=='共通'){const star=document.createElement('button');star.type='button';star.textContent=fav.includes(name)?'★':'☆';star.setAttribute('aria-label',name+' お気に入り');star.onclick=()=>{charSet('favorites',fav.includes(name)?fav.filter(x=>x!==name):[...fav,name]);draw();};tile.append(star);}grid.append(tile);}}
+ if(own&&remember){const manage=document.createElement('button');manage.type='button';manage.textContent='使用キャラ管理';const management=document.createElement('div');management.hidden=true;management.className='char-management';manage.onclick=()=>{management.hidden=!management.hidden;};for(const name of characters.filter(n=>n!=='共通')){const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=(charPrefs().own||['リディア','麗奈']).includes(name);cb.onchange=()=>{const old=charPrefs().own||['リディア','麗奈'];charSet('own',cb.checked?[...new Set([...old,name])]:old.filter(x=>x!==name));choices=all.filter(n=>!n||n==='共通'||(charPrefs().own||[]).includes(n)||n===select.value);draw();};l.append(cb,document.createTextNode(name));management.append(l);}choices=all.filter(n=>!n||n==='共通'||(charPrefs().own||['リディア','麗奈']).includes(n)||n===select.value);panel.append(manage,management);}
+ panel.append(search,grid);button.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden)draw();sync();};search.oninput=draw;sync();container.append(label,select,button,panel);return container;
 }
 
 // ----------------------------------------
@@ -76,7 +62,7 @@ async function renderCharacterSelectors(container) {
     // 自分の使用キャラ選択欄
     const myCharacterSelect = createCharacterSelect(
       "自分の使用キャラ",
-      data.myCharacters,
+      data.opponentCharacters,
       "my-character"
     );
 
@@ -151,6 +137,7 @@ async function renderCharacterSelectors(container) {
       // 対戦カードと既存の自由メモを表示する
       // 自由メモの機能はそのまま残す
       matchupArea.append(card, memo);
+      if(myCharacter!=='共通') {const common=document.createElement('details');common.open=false;const summary=document.createElement('summary');summary.textContent='共通対策';common.append(summary,createMatchupMemo('共通',opponentCharacter),createCategoryMemoArea('共通',opponentCharacter),createPunishmentList('共通',opponentCharacter));matchupArea.append(common);}
 
       // 項目別メモの入力画面を作成する
       // 確定反撃・横移動・立ち回りの3項目を表示
@@ -229,7 +216,7 @@ async function renderCharacterSelectors(container) {
     // 相手キャラを変更した場合
     document.getElementById("opponent-character")
       .addEventListener("change", updateMatchup);
-
+    updateMatchup();
 
   } catch (error) {
     // 読み込みエラーを画面に表示

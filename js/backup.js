@@ -37,7 +37,7 @@ function createBackupPanel() {
       for(const key of LAB_BACKUP_KEYS) if(!m.notes[key] || typeof m.notes[key]!=='object' || Array.isArray(m.notes[key]))throw Error('メモ形式が不正です');
       let offset=4+length; const ids=new Set(); const records=[];
       for(const g of m.gifs){
-        if(typeof g.id!=='string'||!g.id||ids.has(g.id)||!Number.isSafeInteger(g.size)||g.size<0||g.size>100*1024*1024||offset+g.size>file.size)throw Error('GIF情報が不正です');
+        if(typeof g.id!=='string'||!g.id||ids.has(g.id)||!Number.isSafeInteger(g.size)||g.size<0||g.size>300*1024*1024||offset+g.size>file.size)throw Error('GIF情報が不正です');
         ids.add(g.id); records.push({...g,file:new File([file.slice(offset,offset+g.size)],g.fileName||'image.gif',{type:g.type||'image/gif'})}); offset+=g.size;
       }
       if(offset!==file.size)throw Error('ファイルサイズが一致しません');

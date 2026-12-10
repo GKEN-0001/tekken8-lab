@@ -1,4 +1,4 @@
-const CACHE = "t8lab-shell-v2-20261209";
+const CACHE = "t8lab-shell-v21-final-20261210b";
 const FILES = ["./index.html", "./manifest.webmanifest", "./css/style.css", "./js/storage.js", "./js/app.js", "./js/characters.js", "./js/punishment-storage.js", "./js/category-storage.js", "./js/punishment-ui.js", "./js/backup.js", "./js/punishment-edit.js", "./js/gif-storage.js", "./js/lab-records.js", "./js/punishment-gif.js", "./data/characters.json", "./assets/icon-512.png", "./assets/icon-192.png", "./assets/icon-180.png", "./js/pwa.js"];
 // アプリ本体のみ保存する。個人データには触れない。
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

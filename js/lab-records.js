@@ -13,7 +13,7 @@ function labEl(tag,text,cls){const e=document.createElement(tag);if(text!==undef
 function labButton(text,fn){const b=labEl('button',text);b.type='button';b.onclick=fn;return b;}
 // 同じIndexedDBに画像・動画も保存する。既存GIF用の保存形式を維持。
 async function labSaveMedia(file){
- if(!/^(image\/(gif|png|jpeg|webp|avif|bmp)|video\/(mp4|webm|quicktime|ogg))$/.test(file.type)||file.size>100*1024*1024||!file.size)throw Error('対応画像・動画（1ファイル100MB以下）を選択してください。');
+ if(!/^(image\/(gif|png|jpeg|webp|avif|bmp)|video\/(mp4|webm|quicktime|ogg))$/.test(file.type)||file.size>(file.type==='image/gif'?300:100)*1024*1024||!file.size)throw Error('対応画像・動画（GIF 300MB・その他100MB以下）を選択してください。');
  const id=crypto.randomUUID(),db=await openGifDatabase();
  try{await new Promise((resolve,reject)=>{const tx=db.transaction(GIF_STORE_NAME,'readwrite');tx.objectStore(GIF_STORE_NAME).put({id,file,fileName:file.name,createdAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('保存失敗'));});return id;}finally{db.close();}
 }
@@ -23,7 +23,7 @@ function createLabRecordsPanel(tab,chars,fixed){
  const search=labEl('input');search.placeholder='キーワード検索';search.type='search';
  const list=labEl('div',undefined,'lab-record-list'), editor=labEl('div'), status=labEl('p');status.setAttribute('role','status');
  let editing=false, urls=[];
- const scope=r=>!fixed||(r.my===fixed.my&&r.opponent===fixed.opponent);
+ const scope=r=>!fixed||((!fixed.my||r.my===fixed.my||r.my==='共通'||!r.my)&&(!fixed.opponent||r.opponent===fixed.opponent||!r.opponent));
  function rows(){return (labRecords()[tab]||[]).filter(scope);}
  function revoke(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];}
  function persist(records){const all=labRecords();all[tab]=records;localStorage.setItem(LAB_RECORDS_KEY,JSON.stringify(all));}
@@ -37,12 +37,13 @@ function createLabRecordsPanel(tab,chars,fixed){
  }
  function openEditor(record){if(editing)return;editing=true;editor.replaceChildren();const form=labEl('form',undefined,'lab-record-form');const inputs={};const existing=new Set(record?.media||[]);
  function field(key,label,type){const wrap=labEl('label',label);let input;if(Array.isArray(type)){input=labEl('select');for(const value of type){const o=labEl('option',value||'指定なし');o.value=value;input.append(o);}}else{input=labEl(type==='area'?'textarea':'input');if(type!=='area')input.type=type||'text';if(type==='number'){input.min='0';input.step='1';}}input.value=record?.[key]??(key==='date'?new Date().toLocaleDateString('sv-SE'):Array.isArray(type)?type[0]:'');if(key==='title')input.required=true;inputs[key]=input;wrap.append(input);form.append(wrap);}
- field('my','自分のキャラ',['',...chars.myCharacters]);field('opponent','相手キャラ',['',...chars.opponentCharacters]);if(fixed){inputs.my.value=fixed.my;inputs.opponent.value=fixed.opponent;inputs.my.disabled=inputs.opponent.disabled=true;}
+ for(const [key,label,values] of [['my','自分のキャラ',chars.opponentCharacters],['opponent','相手キャラ',chars.opponentCharacters]]){const id='record-'+key;const initial=record?.[key]??fixed?.[key]??'';const picker=createCharacterSelect(label,[...new Set([...values,initial])],id,initial,false);inputs[key]=picker.querySelector('select');form.append(picker);}
+
  fields.forEach(f=>field(...f));for(const id of existing){const b=labButton('既存添付を外す',()=>{existing.delete(id);b.remove();});form.append(b);}
- const upload=labEl('input');upload.type='file';upload.multiple=true;upload.accept='image/gif,image/png,image/jpeg,image/webp,image/avif,image/bmp,video/mp4,video/webm,video/quicktime,video/ogg';const label=labEl('label','画像・GIF・動画（各100MBまで）');label.append(upload);form.append(label);
+ const upload=labEl('input');upload.type='file';upload.multiple=true;upload.accept='image/gif,image/png,image/jpeg,image/webp,image/avif,image/bmp,video/mp4,video/webm,video/quicktime,video/ogg';const label=labEl('label','画像・GIF・動画（GIF 300MB・その他100MBまで）');label.append(upload);form.append(label);
  const save=labEl('button','保存');save.type='submit';const cancel=labButton('キャンセル',()=>{editing=false;editor.replaceChildren();});form.append(save,cancel);editor.append(form);
  form.onsubmit=async e=>{e.preventDefault();if(!inputs.title.value.trim())return;save.disabled=cancel.disabled=upload.disabled=true;status.textContent='保存中…';try{const media=[...existing];for(const file of upload.files)media.push(await labSaveMedia(file));const values=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));const r={...values,id:record?.id||crypto.randomUUID(),media,updated:new Date().toISOString()};persist([...(labRecords()[tab]||[]).filter(x=>x.id!==r.id),r]);editing=false;editor.replaceChildren();status.textContent='保存しました。';refresh();}catch(e){status.textContent='保存失敗：'+e.message;}finally{save.disabled=cancel.disabled=upload.disabled=false;}};
  }
  root.append(title,labButton('＋ 新規登録',()=>openEditor()),search,editor,status,list);search.oninput=refresh;refresh();return root;
 }
-async function renderLabTab(tab,container){try{const chars=await loadCharacters();if(container.isConnected)container.append(createLabRecordsPanel(tab,chars));}catch(e){container.textContent='読み込み失敗：'+e.message;}}
+async function renderLabTab(tab,container){try{const chars=await loadCharacters();if(!container.isConnected)return;const my=createCharacterSelect('自分のキャラ',chars.opponentCharacters,'filter-my');const opp=createCharacterSelect('相手キャラ',chars.opponentCharacters,'filter-opponent');const area=labEl('div');const refresh=()=>area.replaceChildren(createLabRecordsPanel(tab,chars,{my:my.querySelector('select').value,opponent:opp.querySelector('select').value}));my.querySelector('select').onchange=refresh;opp.querySelector('select').onchange=refresh;container.append(my,opp,area);refresh();}catch(e){container.textContent='読み込み失敗：'+e.message;}}

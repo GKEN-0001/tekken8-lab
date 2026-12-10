@@ -126,12 +126,12 @@ async function saveGifFile(file) {
   }
 
 
-    // GIFファイルの最大サイズを100MBに設定する
-    const maxSize = 100 * 1024 * 1024;
+    // GIFファイルの最大サイズを300MBに設定する
+    const maxSize = 300 * 1024 * 1024;
 
 
   if (file.size > maxSize) {
-    throw new Error("GIFファイルは100MB以下にしてください。");
+    throw new Error("GIFファイルは300MB以下にしてください。");
   }
 
   // ----------------------------------------
@@ -500,11 +500,11 @@ function createGifFileInput(onSelected) {
       return;
     }
 
-    // 100MB以下か確認する
-    const maxSize = 100 * 1024 * 1024;
+    // 300MB以下か確認する
+    const maxSize = 300 * 1024 * 1024;
 
     if (file.size > maxSize) {
-      alert("GIFファイルは100MB以下にしてください。");
+      alert("GIFファイルは300MB以下にしてください。");
       input.value = "";
       return;
     }
