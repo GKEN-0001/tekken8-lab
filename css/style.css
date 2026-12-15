@@ -2365,3 +2365,4 @@ header { padding-top: max(20px, env(safe-area-inset-top, 0px)); }
 .char-management{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
 .char-management label{padding:8px;background:#252b39;border-radius:6px}
 @media(max-width:600px){.char-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.char-tile .char-pick{min-height:76px;padding:22px 4px 8px;font-size:13px}.char-panel{padding:8px}}
+.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.group-grid .group-tile{display:grid;gap:6px;text-align:left;min-height:76px;overflow-wrap:anywhere;background:#252a36;border-radius:10px}.group-tile small{color:#b5bdcb}.grouped-lab>.lab-records{margin:0;padding:10px}.grouped-lab h3{margin:4px 0}.grouped-lab>button{min-height:44px}
