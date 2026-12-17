@@ -1,0 +1,70 @@
+/* v2.3 対戦中の視認性を優先。通常のアプリのデザインは変更しない。 */
+body:has(.battle-screen) { overflow: hidden; }
+.battle-screen {
+  position: fixed; inset: 0; z-index: 99;
+  display: flex; flex-direction: column;
+  background: #10141c; color: #f5f6fa;
+  padding: env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  overflow: hidden;
+}
+.battle-top { flex:0 0 auto; padding: 12px 16px; background:#1a202c; border-bottom:1px solid #3b4354; display:grid; gap:10px; }
+.battle-nav { display:flex; align-items:center; gap:6px; }
+.lab-records .battle-nav button { min-height:40px; font-size:13px; padding:8px 10px; white-space:nowrap; }
+.lab-records .battle-switch { margin-left:auto; background:#bd293b; border-color:#e95361; font-weight:700; }
+.battle-match-title { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; overflow-wrap:anywhere; }
+.battle-match-title span { font-size:14px; color:#bac6d8; }
+.battle-match-title h3 { font-size:23px; margin:0; border:0; padding:0; }
+.battle-own { display:flex; align-items:center; gap:8px; min-width:0; }
+.battle-own > span { color:#bac6d8; font-size:12px; flex-shrink:0; }
+.battle-own-options, .battle-filter { display:flex; gap:6px; min-width:0; overflow-x:auto; scrollbar-width:thin; }
+.lab-records .battle-own-options button,.lab-records .battle-filter button { padding:7px 11px; font-size:13px; white-space:nowrap; flex-shrink:0; min-height:36px; }
+.lab-records .battle-top input { margin:0; padding:9px 12px; font-size:16px; }
+.lab-records .battle-own-options button[aria-pressed=true],.lab-records .battle-filter button[aria-pressed=true],.lab-records .battle-normal-nav button[aria-pressed=true],.lab-records .battle-setting-options button[aria-pressed=true] { background:#792735; border-color:#f2717f; color:#fff; font-weight:700; }
+.battle-scroll { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; padding:12px 16px; }
+.battle-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; max-width:1300px; margin:auto; }
+.battle-section { border:1px solid #343e50; border-radius:8px; background:#1a202b; min-width:0; overflow:hidden; }
+.battle-section h4 { margin:0; padding:7px 10px; background:#273043; color:#d9e0ed; font-size:13px; }
+.battle-row { padding:9px 10px; display:grid; gap:3px; min-width:0; border-bottom:1px solid #343c4b; overflow-wrap:anywhere; }
+.battle-row:last-child { border-bottom:0; }
+.battle-row-main { min-width:0; }
+.battle-row-main>strong { font-size:15px; display:block; color:#fff; }
+.battle-body { white-space:pre-line; font-size:15px; line-height:1.4; margin:3px 0 0; color:#e4e8f0; }
+.battle-scope { font-size:11px; color:#a8b6ca; }
+.battle-punish-line { display:flex; gap:9px; align-items:baseline; flex-wrap:wrap; margin:4px 0; }
+.battle-frames { color:#ffb1a9; font-weight:800; font-variant-numeric:tabular-nums; min-width:38px; }
+.battle-punish-line strong { color:#a7edc1; font-size:16px; }
+.battle-empty { color:#b6c0d1; padding:12px; grid-column:1/-1; }
+.battle-normal { display:grid; gap:10px; min-width:0; }
+.battle-normal .battle-top { padding:8px; border-radius:8px; }
+.battle-normal-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.lab-records .battle-normal-nav button { padding:9px 5px; font-size:13px; }
+.battle-detail { border:1px solid #495264; border-radius:8px; padding:10px; margin:10px 0; }
+.battle-detail summary { cursor:pointer; padding:8px 0; }
+.battle-settings { display:grid; gap:10px; }
+.battle-settings>p { color:#b8c3d4; margin:4px 0; font-size:14px; }
+.battle-settings-list { display:grid; gap:8px; }
+.battle-setting-card { padding:10px; display:grid; gap:8px; background:#222837; border:1px solid #414a5a; border-radius:8px; overflow-wrap:anywhere; }
+.battle-setting-card small { color:#a8b6ca; }
+.battle-setting-card p { margin:0; color:#d4dbe6; white-space:pre-wrap; }
+.battle-setting-options { display:flex; gap:6px; }
+@media(max-width:700px) {
+  .battle-list { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .battle-top { padding:8px 10px; gap:7px; }
+  .battle-scroll { padding:7px 9px; }
+  .battle-match-title h3 { font-size:21px; }
+  .lab-records .battle-nav button { font-size:12px; padding:8px; min-height:44px; }
+  .lab-records .battle-own-options button,.lab-records .battle-filter button { min-height:40px; padding:6px 10px; }
+  .battle-row { padding:7px 9px; }
+}
+@media(max-height:430px) {
+  .battle-top { gap:4px; padding:4px 10px; }
+  .battle-match-title h3 { font-size:17px; }
+  .battle-nav { gap:4px; }
+}
+.battle-filter { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); overflow:visible; }
+.lab-records .battle-filter button { white-space:normal; min-width:0; padding:6px 3px; overflow-wrap:anywhere; }
+@media(max-width:360px) {
+  .battle-nav { flex-wrap:wrap; }
+  .lab-records .battle-nav button { padding:6px; }
+  .lab-records .battle-filter button { font-size:12px; }
+}

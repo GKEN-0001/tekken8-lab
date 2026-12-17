@@ -19,10 +19,10 @@ async function labSaveMedia(file){
 }
 function createLabRecordsPanel(tab,chars,fixed){
  const root=labEl('section',undefined,'lab-records');const fields=LAB_FIELDS[tab];
- const title=labEl('h3',tab==='characters'?'画像・動画付きキャラ対策メモ':'記録管理');
+ const title=labEl('h3',fixed?.heading||(tab==='characters'?'画像・動画付きキャラ対策メモ':'記録管理'));
  const search=labEl('input');search.placeholder='キーワード検索';search.type='search';
  const list=labEl('div',undefined,'lab-record-list'), editor=labEl('div'), status=labEl('p');status.setAttribute('role','status');
- let editing=false, urls=[];
+ let editing=false, urls=[];const panelId='record-'+crypto.randomUUID();
  const scope=r=>fixed?.match?fixed.match(r):!fixed||((!fixed.my||r.my===fixed.my||r.my==='共通'||!r.my)&&(!fixed.opponent||r.opponent===fixed.opponent||!r.opponent));
  function rows(){return (labRecords()[tab]||[]).filter(scope);}
  function revoke(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];}
@@ -37,7 +37,7 @@ function createLabRecordsPanel(tab,chars,fixed){
  }
  function openEditor(record){if(editing){editor.scrollIntoView({block:'start',behavior:'smooth'});return;}editing=true;editor.replaceChildren();const form=labEl('form',undefined,'lab-record-form');const inputs={};const existing=new Set(record?.media||[]);
  function field(key,label,type){const wrap=labEl('label',label);let input;if(Array.isArray(type)){input=labEl('select');for(const value of type){const o=labEl('option',value||'指定なし');o.value=value;input.append(o);}}else{input=labEl(type==='area'?'textarea':'input');if(type!=='area')input.type=type||'text';if(type==='number'){input.min='0';input.step='1';}}input.value=record?.[key]??(key==='title'&&fixed?.player!==undefined?fixed.player:(key==='date'?new Date().toLocaleDateString('sv-SE'):Array.isArray(type)?type[0]:''));if(key==='title'){input.required=true;if(fixed?.player)input.readOnly=true;}inputs[key]=input;wrap.append(input);form.append(wrap);}
- for(const [key,label,values] of [['my','自分のキャラ',chars.opponentCharacters],['opponent','相手キャラ',chars.opponentCharacters]]){const id='record-'+key;const initial=record?.[key]??fixed?.[key]??'';const picker=createCharacterSelect(label,[...new Set([...values,initial])],id,initial,false);inputs[key]=picker.querySelector('select');if(fixed?.lockedOpponent&&key==='opponent'){picker.hidden=true;}form.append(picker);}
+ for(const [key,label,values] of [['my','自分のキャラ',chars.opponentCharacters],['opponent','相手キャラ',chars.opponentCharacters]]){const id=panelId+'-'+key;const initial=record?.[key]??fixed?.[key]??'';const picker=createCharacterSelect(label,[...new Set([...values,initial])],id,initial,false);inputs[key]=picker.querySelector('select');if(fixed?.lockedOpponent&&key==='opponent'){picker.hidden=true;}form.append(picker);}
 
  fields.forEach(f=>field(...f));for(const id of existing){const b=labButton('既存添付を外す',()=>{existing.delete(id);b.remove();});form.append(b);}
  const upload=labEl('input');upload.type='file';upload.multiple=true;upload.accept='image/gif,image/png,image/jpeg,image/webp,image/avif,image/bmp,video/mp4,video/webm,video/quicktime,video/ogg';const label=labEl('label','画像・GIF・動画（GIF 300MB・その他100MBまで）');label.append(upload);form.append(label);

@@ -1,5 +1,5 @@
-const CACHE = "t8lab-shell-v22-20261215";
-const FILES = ["./index.html", "./manifest.webmanifest", "./css/style.css", "./js/storage.js", "./js/app.js", "./js/characters.js", "./js/punishment-storage.js", "./js/category-storage.js", "./js/punishment-ui.js", "./js/backup.js", "./js/punishment-edit.js", "./js/gif-storage.js", "./js/lab-records.js", "./js/grouped-lab.js", "./js/punishment-gif.js", "./data/characters.json", "./assets/icon-512.png", "./assets/icon-192.png", "./assets/icon-180.png", "./js/pwa.js"];
+const CACHE = "t8lab-shell-v23-20261218";
+const FILES = ["./index.html", "./manifest.webmanifest", "./css/style.css", "./css/battle-mode.css", "./js/battle-mode.js", "./js/storage.js", "./js/app.js", "./js/characters.js", "./js/punishment-storage.js", "./js/category-storage.js", "./js/punishment-ui.js", "./js/backup.js", "./js/punishment-edit.js", "./js/gif-storage.js", "./js/lab-records.js", "./js/grouped-lab.js", "./js/punishment-gif.js", "./data/characters.json", "./assets/icon-512.png", "./assets/icon-192.png", "./assets/icon-180.png", "./js/pwa.js"];
 // アプリ本体のみ保存する。個人データには触れない。
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('t8lab-shell-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
