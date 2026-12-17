@@ -46,23 +46,25 @@ function collectBattleEntries(player, opponent, my) {
   for (const r of (all.players || []).filter(r => (r.title || '') === player && scope(r))) {
     add('player', ['record', r.id], '相手の癖・対策',
       [r.habit && '癖：' + r.habit, r.note && '対策：' + r.note].filter(Boolean).join('\n'),
-      r.my, r.opponent, { updated: r.updated });
+      r.my, r.opponent, { updated: r.updated,tables:r.tables });
   }
   for (const tab of ['notes', 'characters']) {
     for (const r of (all[tab] || []).filter(scope)) {
       add('note', [tab, r.id], r.title, r.note, r.my, r.opponent,
-        { source: tab === 'notes' ? '対策メモ' : 'キャラ対策', updated: r.updated });
+        { source: tab === 'notes' ? '対策メモ' : 'キャラ対策', updated: r.updated,tables:r.tables });
     }
   }
   for (const { pair: [own, opp], value } of battlePairs(getAllMatchupNotes())) {
-    if (value && scope({ my: own, opponent: opp }))
-      add('note', ['free', own, opp], '自由メモ', value, own, opp, { source: 'キャラ対策' });
+    const tables=legacyMemoTables('free',own,opp);
+    if ((value || tables.length) && scope({ my: own, opponent: opp }))
+      add('note', ['free', own, opp], '自由メモ', value, own, opp, { source: 'キャラ対策',tables });
   }
   for (const { pair: [own, opp], value } of battlePairs(getAllCategoryNotes())) {
     if (!value || !scope({ my: own, opponent: opp })) continue;
     for (const category of MATCHUP_CATEGORIES) {
-      if (value[category.id]) add('note', ['category', own, opp, category.id], category.name,
-        value[category.id], own, opp, { source: 'キャラ対策' });
+      const tables=legacyMemoTables('category',own,opp,category.id);
+      if (value[category.id] || tables.length) add('note', ['category', own, opp, category.id], category.name,
+        value[category.id], own, opp, { source: 'キャラ対策',tables });
     }
   }
   for (const { pair: [own, opp], value } of battlePairs(getAllPunishmentData())) {
@@ -70,7 +72,7 @@ function collectBattleEntries(player, opponent, my) {
     for (const r of value) {
       add('punish', [own, opp, r.id], [r.moveName, r.command].filter(Boolean).join(' / '),
         r.note, own, opp, { frames: String(r.guardFrames ?? ''), punish: r.punishMove || '',
-          updated: r.updatedAt || r.createdAt });
+          updated: r.updatedAt || r.createdAt,tables:r.tables });
     }
   }
   return entries.sort((a,b) => String(b.updated || '').localeCompare(String(a.updated || '')));
@@ -86,7 +88,7 @@ function battleTypeLabel(e) {
   return e.type === 'player' ? 'プレイヤー' : e.type === 'punish' ? '確反' : e.source || '対策メモ';
 }
 function battleSearchText(e, settings) {
-  return [e.title, e.body, e.own, e.opp, e.frames, e.punish, settings?.summary]
+  return [e.title, e.body, e.own, e.opp, e.frames, e.punish, settings?.summary,memoTableText(e.tables)]
     .join(' ').normalize('NFKC').toLowerCase();
 }
 
@@ -180,6 +182,8 @@ function renderBattleDetail(shell, chars, context) {
           }
           const text = settings[e.key]?.summary || battleExcerpt(e.body);
           if (text) left.append(labEl('p', text, 'battle-body'));
+          // 検索時は一致したセルが折りたたまれて見えなくならないよう全行を表示。
+          left.append(renderMemoTables(e.tables,!q));
           row.append(left, labEl('small', battleScopeLabel(e.own,e.opp) + ' · ' + battleTypeLabel(e), 'battle-scope'));
           section.append(row);
         }
@@ -264,6 +268,7 @@ function createBattleSettingsPanel(player, opponent, my) {
       card.append(labEl('strong',e.title),labEl('small',battleTypeLabel(e)+' · '+battleScopeLabel(e.own,e.opp)));
       if(e.type==='punish')card.append(labEl('p',(e.frames||'F未登録')+' → '+(e.punish||'確反未登録')));
       if(e.body)card.append(labEl('p',battleExcerpt(e.body,180)));
+      if(e.tables?.length)card.append(renderMemoTables(e.tables,true));
       const opts=labEl('div',undefined,'battle-setting-options');
       const pin=labButton(state.pinned?'★ 重要':'☆ 重要にする',()=>{state.pinned=!state.pinned;persist();});
       const hide=labButton(state.hidden?'非表示中':'表示中',()=>{state.hidden=!state.hidden;persist();});

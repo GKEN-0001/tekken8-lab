@@ -159,6 +159,7 @@ function addPunishment(
 
     // 補足メモ
     note: punishmentData.note || "",
+    tables: normalizeMemoTables(punishmentData.tables),
 
     // インターネット上のGIF画像URL
     gifUrl: punishmentData.gifUrl || "",

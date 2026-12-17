@@ -175,6 +175,7 @@ function createPunishmentEditForm(
   noteInput.value = item.note || "";
 
   noteWrapper.append(noteLabel, noteInput);
+  const tableEditor=createMemoTableEditor(item.tables);
 
   // ----------------------------------------
   // ⑤ 保存・キャンセルボタンを作成する
@@ -237,6 +238,7 @@ function createPunishmentEditForm(
     guardFrames: guardFramesField.input.value.trim(),
     punishMove: punishMoveField.input.value.trim(),
     note: noteInput.value.trim(),
+    tables: tableEditor.getTables(),
 
     // 編集画面で変更したGIF URLを保存する
     gifUrl: gifUrlField.input.value.trim(),
@@ -327,6 +329,7 @@ function createPunishmentEditForm(
 
     // 補足メモ
     noteWrapper,
+    tableEditor.root,
 
     // 保存・キャンセルボタン
     buttons,

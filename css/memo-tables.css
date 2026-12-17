@@ -1,0 +1,34 @@
+/* 表はセル幅を維持。iPhoneでは表の中だけ横にスクロールできる。 */
+.memo-tables-editor,.memo-tables-view,.memo-table-block,.memo-table-editor-list {min-width:0;max-width:100%;display:grid;gap:8px;}
+.memo-tables-editor {margin:12px 0;}
+.memo-table-block {border:1px solid #415069;border-radius:8px;padding:8px;background:#171d28;overflow:hidden;}
+.memo-table-title {font-size:14px;overflow-wrap:anywhere;}
+.memo-table-toolbar {display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.memo-tables-editor button,.memo-tables-view button {font:inherit;font-size:13px;color:#edf2ff;background:#333e52;border:1px solid #55647a;border-radius:6px;padding:7px 10px;min-height:36px;cursor:pointer;}
+.memo-tables-editor button:disabled {opacity:.35;cursor:default;}
+.memo-table-scroll {overflow-x:auto;width:100%;min-width:0;max-width:100%;overscroll-behavior-x:contain;}
+.memo-grid {width:max-content;min-width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;color:#f0f3f9;}
+.memo-grid th,.memo-grid td {border:1px solid #455268;padding:8px;min-width:95px;max-width:240px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;text-align:left;}
+.memo-grid thead th {background:#303d53;color:#e9effa;}
+.memo-grid td {background:#202838;}
+.memo-grid tr:nth-child(even) td {background:#252f40;}
+.memo-grid-edit th,.memo-grid-edit td {padding:4px;min-width:148px;max-width:220px;}
+.memo-grid-edit tr>th:first-child {min-width:52px;width:52px;text-align:center;}
+.memo-grid-edit input,.memo-grid-edit textarea,.memo-table-block>input,.memo-table-paste textarea {display:block;box-sizing:border-box;width:100%;margin:0;min-width:0;background:#101620;border:1px solid #62718a;border-radius:4px;padding:7px;color:#fff;font:inherit;font-size:16px;}
+.memo-grid-edit textarea {min-height:54px;resize:vertical;}
+.memo-grid-edit input:focus,.memo-grid-edit textarea:focus {outline:2px solid #96bfff;outline-offset:-2px;}
+.memo-cell-actions,.memo-row-actions {display:flex;gap:4px;justify-content:center;margin-top:4px;}
+.memo-row-actions {flex-direction:column;}
+.memo-tables-editor .memo-cell-actions button,.memo-tables-editor .memo-row-actions button {min-height:28px;padding:3px 7px;font-size:13px;}
+.memo-table-status {font-size:13px;color:#b6c5dd;margin:0;}
+.memo-table-paste {display:grid;gap:8px;}
+.memo-tables-compact {margin:6px 0;}
+.memo-tables-compact .memo-table-block {padding:4px;}
+.memo-tables-compact .memo-grid th,.memo-tables-compact .memo-grid td {font-size:13px;padding:6px;min-width:80px;max-width:160px;}
+@media(max-width:600px){
+ .memo-grid-edit th,.memo-grid-edit td {min-width:128px;}
+ .memo-tables-editor .memo-cell-actions button,.memo-tables-editor .memo-row-actions button {min-height:32px;}
+}
+.memo-tables-editor,.memo-tables-view,.memo-table-block,.memo-table-editor-list {grid-template-columns:minmax(0,1fr);}
+.memo-tables-editor .memo-grid-edit textarea {min-height:54px;}
+.memo-tables-view[hidden],.memo-table-paste[hidden] {display:none!important;}

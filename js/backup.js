@@ -1,6 +1,6 @@
 // メモとGIFを一つのバイナリバックアップに保存する（Base64変換不要）。
 // 既存の保存キー・IndexedDBのIDを維持する。
-const LAB_BACKUP_KEYS = [STORAGE_KEY, CATEGORY_STORAGE_KEY, PUNISHMENT_STORAGE_KEY, LAB_RECORDS_KEY, LAB_DIRECTORY_KEY, BATTLE_SETTINGS_KEY];
+const LAB_BACKUP_KEYS = [STORAGE_KEY, CATEGORY_STORAGE_KEY, PUNISHMENT_STORAGE_KEY, LAB_RECORDS_KEY, LAB_DIRECTORY_KEY, BATTLE_SETTINGS_KEY, MEMO_TABLES_KEY];
 function createBackupPanel() {
   const panel = document.createElement('section');
   panel.className = 'gif-storage-panel lab-backup';
@@ -37,6 +37,7 @@ function createBackupPanel() {
       if(!m.notes[LAB_DIRECTORY_KEY]) m.notes[LAB_DIRECTORY_KEY]={};
       // v2.2以前のバックアップでも復元できるようにする。
       if(!m.notes[BATTLE_SETTINGS_KEY]) m.notes[BATTLE_SETTINGS_KEY]={};
+      if(!m.notes[MEMO_TABLES_KEY]) m.notes[MEMO_TABLES_KEY]={};
       for(const key of LAB_BACKUP_KEYS) if(!m.notes[key] || typeof m.notes[key]!=='object' || Array.isArray(m.notes[key]))throw Error('メモ形式が不正です');
       let offset=4+length; const ids=new Set(); const records=[];
       for(const g of m.gifs){

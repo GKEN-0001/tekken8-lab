@@ -305,6 +305,7 @@ function createMatchupMemo(myCharacter, opponentCharacter) {
   // ③ 保存ボタンを作成
   // ----------------------------------------
 
+  const tableEditor = createMemoTableEditor(legacyMemoTables("free",myCharacter,opponentCharacter));
   const saveButton = document.createElement("button");
   saveButton.type = "button";
   saveButton.className = "memo-save-button";
@@ -315,11 +316,7 @@ function createMatchupMemo(myCharacter, opponentCharacter) {
 
     try {
       // 入力した内容をブラウザに保存
-      saveMatchupNote(
-        myCharacter,
-        opponentCharacter,
-        textarea.value
-      );
+      commitLegacyMemo("free",myCharacter,opponentCharacter,null,textarea.value,tableEditor.getTables());
 
       // 保存成功のメッセージを表示
       status.textContent = "保存しました！";
@@ -353,10 +350,8 @@ function createMatchupMemo(myCharacter, opponentCharacter) {
 
     try {
       // 保存済みのメモを削除
-      deleteMatchupNote(
-        myCharacter,
-        opponentCharacter
-      );
+      commitLegacyMemo("free",myCharacter,opponentCharacter,null,"",[],true);
+      tableEditor.reset();
 
       // 入力欄も空にする
       textarea.value = "";
@@ -389,6 +384,7 @@ function createMatchupMemo(myCharacter, opponentCharacter) {
   memoArea.append(
     heading,
     textarea,
+    tableEditor.root,
     buttonArea,
     status
   );
@@ -462,6 +458,7 @@ function createCategoryMemoArea(myCharacter, opponentCharacter) {
     const buttons = document.createElement("div");
     buttons.className = "category-memo-buttons";
 
+    const tableEditor=createMemoTableEditor(legacyMemoTables("category",myCharacter,opponentCharacter,category.id));
     // 保存ボタン
     const saveButton = document.createElement("button");
     saveButton.type = "button";
@@ -490,12 +487,7 @@ function createCategoryMemoArea(myCharacter, opponentCharacter) {
 
       try {
         // 現在の入力内容を、このキャラと項目に保存
-        saveCategoryNote(
-          myCharacter,
-          opponentCharacter,
-          category.id,
-          textarea.value
-        );
+        commitLegacyMemo("category",myCharacter,opponentCharacter,category.id,textarea.value,tableEditor.getTables());
 
         // 保存成功のメッセージを表示
         status.textContent = "保存しました！";
@@ -523,11 +515,8 @@ function createCategoryMemoArea(myCharacter, opponentCharacter) {
 
       try {
         // この項目のメモだけ削除する
-        deleteCategoryNote(
-          myCharacter,
-          opponentCharacter,
-          category.id
-        );
+        commitLegacyMemo("category",myCharacter,opponentCharacter,category.id,"",[],true);
+        tableEditor.reset();
 
         // 画面上の入力欄も空にする
         textarea.value = "";
@@ -550,6 +539,7 @@ function createCategoryMemoArea(myCharacter, opponentCharacter) {
     card.append(
       title,
       textarea,
+      tableEditor.root,
       buttons,
       status
     );

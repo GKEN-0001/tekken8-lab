@@ -148,6 +148,7 @@ function createPunishmentForm(
     "距離・反撃時の注意点などを入力...";
 
   noteWrapper.append(noteLabel, noteInput);
+  const tableEditor=createMemoTableEditor();
 
   // ----------------------------------------
   // ⑤ 登録ボタンを作成
@@ -199,6 +200,7 @@ function createPunishmentForm(
 
       // 補足メモ
       note: noteInput.value.trim(),
+      tables: tableEditor.getTables(),
 
 
       // GIF URLを保存する
@@ -224,6 +226,7 @@ function createPunishmentForm(
 
       // 入力フォームを空に戻す
       form.reset();
+      tableEditor.reset();
       selectedGifId = "";
       previousGifId = "";
       gifUploadArea.querySelector(".gif-upload-status").textContent = "";
@@ -375,6 +378,7 @@ function createPunishmentForm(
     guardFramesField.wrapper,
     punishMoveField.wrapper,
     noteWrapper,
+    tableEditor.root,
     gifLabel,
     gifUploadArea,
     status,
@@ -449,7 +453,7 @@ function createPunishmentList(
     );
 
     const query = search.value.trim().normalize("NFKC").toLowerCase();
-    const filtered = list.filter(item => [item.moveName,item.command,item.guardFrames,item.punishMove,item.note].some(value => String(value ?? "").normalize("NFKC").toLowerCase().includes(query)));
+    const filtered = list.filter(item => [item.moveName,item.command,item.guardFrames,item.punishMove,item.note,memoTableText(item.tables)].some(value => String(value ?? "").normalize("NFKC").toLowerCase().includes(query)));
     // 登録データが0件の場合
     if (filtered.length === 0) {
 
@@ -667,6 +671,7 @@ function createPunishmentList(
     command,
     punishMove,
     note,
+    renderMemoTables(item.tables),
     editButton,
     deleteButton
     );
