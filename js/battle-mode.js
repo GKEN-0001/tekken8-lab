@@ -46,7 +46,7 @@ function collectBattleEntries(player, opponent, my) {
   for (const r of (all.players || []).filter(r => (r.title || '') === player && scope(r))) {
     add('player', ['record', r.id], '相手の癖・対策',
       [r.habit && '癖：' + r.habit, r.note && '対策：' + r.note].filter(Boolean).join('\n'),
-      r.my, r.opponent, { updated: r.updated,tables:r.tables });
+      r.my, r.opponent, { updated: r.updated,tables:r.tables,habit:r.habit||'',counter:r.note||'' });
   }
   for (const tab of ['notes', 'characters']) {
     for (const r of (all[tab] || []).filter(scope)) {
@@ -92,8 +92,29 @@ function battleSearchText(e, settings) {
     .join(' ').normalize('NFKC').toLowerCase();
 }
 
+// 癖と対応を独立した段にして、入力者の改行をそのまま残す。
+// 対戦用の短文を設定済みの場合は短文を優先し、原文を開いて確認できる。
+function renderBattlePlayerText(entry,summary='') {
+  const root=labEl('div',undefined,'battle-player-text');
+  const original=labEl('div',undefined,'battle-player-fields');
+  for(const [label,text,kind] of [['相手の癖',entry.habit,'habit'],['対策',entry.counter,'counter']]){
+    if(!String(text||'').trim())continue;
+    const block=labEl('div',undefined,'battle-player-field battle-player-'+kind);
+    block.append(labEl('strong',label,'battle-player-label'),labEl('p',String(text),'battle-body'));
+    original.append(block);
+  }
+  if(summary){
+    root.append(labEl('p',summary,'battle-body'));
+    if(original.children.length){
+      const detail=labEl('details',undefined,'battle-player-original');
+      detail.append(labEl('summary','癖・対策の原文を表示'),original);root.append(detail);
+    }
+  }else if(original.children.length)root.append(original);
+  return root;
+}
+
 function renderBattleDetail(shell, chars, context) {
-  let { player, opponent, my, mode, onMy, onMode, onBack, onPlayers } = context;
+  let { player, opponent, my, mode, onMy, onMode, onBack, onPlayers, onOpponent } = context;
   const commonScope = r => battleOwnMatches(r.my, my) && battleOpponentMatches(r.opponent, opponent);
   const all = labRecords();
   const relevant = [
@@ -180,8 +201,8 @@ function renderBattleDetail(shell, chars, context) {
             command.append(labEl('span', e.frames || 'F未登録', 'battle-frames'), labEl('strong', '→ ' + (e.punish || '確反未登録')));
             left.append(command);
           }
-          const text = settings[e.key]?.summary || battleExcerpt(e.body);
-          if (text) left.append(labEl('p', text, 'battle-body'));
+          if(e.type==='player')left.append(renderBattlePlayerText(e,settings[e.key]?.summary));
+          else {const text=settings[e.key]?.summary||battleExcerpt(e.body);if(text)left.append(labEl('p',text,'battle-body'));}
           // 検索時は一致したセルが折りたたまれて見えなくならないよう全行を表示。
           left.append(renderMemoTables(e.tables,!q));
           row.append(left, labEl('small', battleScopeLabel(e.own,e.opp) + ' · ' + battleTypeLabel(e), 'battle-scope'));
@@ -211,19 +232,20 @@ function renderBattleDetail(shell, chars, context) {
     if (current === 'settings') { area.append(createBattleSettingsPanel(player,opponent,my)); return; }
     if (current === 'player') {
       area.append(createLabRecordsPanel('players',chars,{
-        player,my,opponent,lockedOpponent:true, match:r => (r.title || '') === player && commonScope(r)
+        player,my,opponent,match:r => (r.title || '') === player && commonScope(r),
+        onSaved:(r,previous)=>{if(r.opponent!==opponent&&r.opponent!==previous?.opponent)onOpponent?.(r.opponent||'');}
       }));
       return;
     }
     // 対策メモは直接同じ保存データを編集するため、元タブにも反映される。
     area.append(createLabRecordsPanel('notes',chars,{
-      my,opponent,lockedOpponent:true,heading:'対策メモ（キャラ別）',match:commonScope
+      my,opponent,heading:'対策メモ（キャラ別）',match:commonScope
     }));
     const other = labEl('details', undefined, 'battle-detail');
     other.append(labEl('summary','キャラ対策の添付付きメモ'));
     other.ontoggle = () => {
       if (other.open && other.children.length === 1) other.append(createLabRecordsPanel('characters',chars,{
-        my,opponent,lockedOpponent:true,match:commonScope
+        my,opponent,match:commonScope
       }));
     };
     area.append(other);
@@ -267,7 +289,8 @@ function createBattleSettingsPanel(player, opponent, my) {
       const card=labEl('article',undefined,'battle-setting-card');
       card.append(labEl('strong',e.title),labEl('small',battleTypeLabel(e)+' · '+battleScopeLabel(e.own,e.opp)));
       if(e.type==='punish')card.append(labEl('p',(e.frames||'F未登録')+' → '+(e.punish||'確反未登録')));
-      if(e.body)card.append(labEl('p',battleExcerpt(e.body,180)));
+      if(e.type==='player')card.append(renderBattlePlayerText(e));
+      else if(e.body)card.append(labEl('p',battleExcerpt(e.body,180)));
       if(e.tables?.length)card.append(renderMemoTables(e.tables,true));
       const opts=labEl('div',undefined,'battle-setting-options');
       const pin=labButton(state.pinned?'★ 重要':'☆ 重要にする',()=>{state.pinned=!state.pinned;persist();});

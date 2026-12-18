@@ -2366,3 +2366,10 @@ header { padding-top: max(20px, env(safe-area-inset-top, 0px)); }
 .char-management label{padding:8px;background:#252b39;border-radius:6px}
 @media(max-width:600px){.char-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.char-tile .char-pick{min-height:76px;padding:22px 4px 8px;font-size:13px}.char-panel{padding:8px}}
 .group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.group-grid .group-tile{display:grid;gap:6px;text-align:left;min-height:76px;overflow-wrap:anywhere;background:#252a36;border-radius:10px}.group-tile small{color:#b5bdcb}.grouped-lab>.lab-records{margin:0;padding:10px}.grouped-lab h3{margin:4px 0}.grouped-lab>button{min-height:44px}
+
+/* キャラの追加と既存メモの再分類を分けて表示する。 */
+.group-reassign {display:grid;gap:7px;padding:10px;border:1px solid #556274;border-radius:10px;background:#222936;min-width:0}
+.group-reassign>p {font-size:13px;line-height:1.5;color:#c4cfdf;margin:0}
+.group-reassign>.character-select {margin:0}
+.group-reassign>button:not(:disabled) {border-color:#ed687a;background:#772a39}
+.group-reassign>button:disabled {opacity:.45}

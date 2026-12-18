@@ -68,3 +68,16 @@ body:has(.battle-screen) { overflow: hidden; }
   .lab-records .battle-nav button { padding:6px; }
   .lab-records .battle-filter button { font-size:12px; }
 }
+
+/* v2.4.1 相手の癖と対策を色・余白・見出しで分離。メモ内の改行も保持。 */
+.battle-player-text {display:grid;gap:8px;min-width:0;margin-top:6px}
+.battle-player-fields {display:grid;gap:8px;min-width:0}
+.battle-player-field {padding:7px 9px;border-radius:6px;border-left:3px solid;background:#222936;min-width:0}
+.battle-player-habit {border-color:#e9ae71}
+.battle-player-counter {border-color:#75caa6}
+.battle-player-label {display:block;font-size:12px;line-height:1.4}
+.battle-player-habit .battle-player-label {color:#ffcc95}
+.battle-player-counter .battle-player-label {color:#a7ebcb}
+.battle-player-field .battle-body {white-space:pre-wrap;margin:4px 0 0;overflow-wrap:anywhere}
+.battle-player-original summary {font-size:13px;color:#bac6d8;cursor:pointer;padding:5px 0}
+.battle-player-original .battle-player-fields {margin-top:4px}
